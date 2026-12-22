@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clasificados Casas &amp; Propiedades | Trujillo</title>
+<meta name="description" content="Explora avisos de venta y alquiler en Trujillo o prepara tu anuncio para la edición impresa y digital de Casas &amp; Propiedades.">
+<meta name="theme-color" content="#09264a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap mast">
+<a href="#inicio" class="logo" aria-label="Clasificados Casas y Propiedades, inicio"><span>Clasificados</span>Casas <b>&amp;</b> Propiedades</a>
+<nav id="nav"><a href="#inicio">Inicio</a><a href="#avisos">Todos los avisos</a><a href="#impreso">Edición impresa</a></nav>
+<div class="tools"><a href="#guardados" class="saved" aria-label="Guardados"><i data-i="heart"></i><span>Guardados</span><b id="count" hidden></b></a>
+<button class="primary" data-post><i data-i="plus"></i>Publicar aviso</button>
+<button id="menu" aria-label="Menú" aria-controls="nav" aria-expanded="false"><i data-i="menu"></i></button></div>
+</div></header>
+<main>
+<section id="hero">
+<div class="wrap">
+<h1>Encuentra tu lugar<br>en <em>Trujillo<svg viewBox="0 0 255 16" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff4146" d="M1 11Q94 -9 246 8L255 13Q105 5 6 16Z"/></svg></em></h1>
+<form id="search">
+<label class="operation"><i data-i="key"></i><span>Operación<select id="op"><option value="">Comprar o alquilar</option><option value="Venta">Comprar</option><option value="Alquiler">Alquilar</option></select></span></label>
+<label class="kind"><i data-i="home"></i><span>Tipo de inmueble<select id="kind"><option value="">Todos los tipos</option></select></span></label>
+<div class="zone"><i data-i="pin"></i><label for="place">Ubicación<input id="place" placeholder="Distrito o urbanización" autocomplete="off" maxlength="70" aria-controls="suggestions" aria-expanded="false" role="combobox" aria-autocomplete="list"></label><div id="suggestions" role="listbox" hidden></div></div>
+<button type="submit" class="primary"><i data-i="search"></i>Buscar</button>
+</form>
+</div>
+</section>
+<section id="results" class="wrap">
+<div class="section-head"><h2 id="heading"></h2>
+<a class="all" id="all" href="#avisos"><i data-i="grid"></i>Ver todos los avisos</a>
+<button id="clear" class="plain" hidden>Limpiar filtros</button></div>
+<div id="refine" hidden>
+<div id="filters"></div>
+<label class="sort"><i data-i="sort"></i><select id="sort" aria-label="Ordenar avisos"><option value="">Recomendados</option><option value="low">Menor precio</option><option value="high">Mayor precio</option><option value="size">Mayor área</option></select></label>
+</div>
+<p id="summary" aria-live="polite" hidden></p><div id="cards"></div>
+<p class="demo">Edición de muestra · Avisos, precios e imágenes referenciales.</p>
+</section>
+<section class="wrap" id="printView" hidden></section>
+<aside class="wrap cta"><div><h2>¿Tienes un inmueble en venta o alquiler?</h2><p>Prepara tu aviso para la edición impresa, digital o ambas.</p></div><button class="primary" data-post><i data-i="plus"></i>Publicar aviso</button></aside>
+</main>
+<footer><div class="wrap"><strong>Casas &amp; Propiedades</strong><span>Trujillo, La Libertad · Perú</span><a href="#impreso">Edición impresa</a><a id="contact" target="_blank" rel="noopener">WhatsApp 949 392 200</a></div></footer>
+<dialog id="detail" aria-labelledby="detailTitle"></dialog>
+<dialog id="publish" aria-labelledby="postTitle">
+<button class="close" aria-label="Cerrar" data-close><i data-i="x"></i></button>
+<h2 id="postTitle">Publicar aviso</h2>
+<form id="postForm">
+<p>Completa los datos para pedir una cotización. Podrás revisar tu aviso antes de abrir WhatsApp.</p>
+<div class="fields">
+<label>Operación<select name="operation"><option>Venta</option><option>Alquiler</option></select></label>
+<label>Tipo de inmueble<select id="postKind" name="type"></select></label>
+<label class="wide">Distrito o urbanización<input name="zone" autocomplete="off" placeholder="Ej. Urb. California, Trujillo" required maxlength="80" pattern=".*[^ ].*"></label>
+<label>Precio <span class="optional">(opcional)</span><div class="money"><select aria-label="Moneda" name="currency"><option>S/</option><option>US$</option></select><input aria-label="Precio del inmueble" name="price" type="number" min="0.01" step="0.01" max="999999999" placeholder="Monto"></div></label>
+<label>Área en m² <span class="optional">(opcional)</span><input name="area" type="number" min="0.01" step="0.01" max="99999999" placeholder="Ej. 120"></label>
+<label class="wide">Texto del aviso<textarea name="body" rows="3" placeholder="Describe los ambientes, las características y las referencias de la zona." maxlength="450" required></textarea></label>
+<label class="wide">¿Dónde quieres publicarlo?<select name="format"><option>Edición impresa y digital</option><option>Solo edición impresa</option><option>Solo edición digital</option></select></label>
+</div>
+<button class="primary wideBtn" type="submit">Revisar mi aviso</button>
+</form>
+<div id="review" hidden><div class="draft"></div><p>El equipo confirmará la tarifa y la fecha de publicación. Puedes adjuntar fotos en WhatsApp. El aviso se publicará solo después de tu aprobación.</p>
+<a id="quote" class="primary wideBtn" target="_blank" rel="noopener"><i data-i="chat"></i>Solicitar cotización por WhatsApp</a><button id="edit" class="plain wideBtn">Editar aviso</button></div>
+</dialog>
+</body></html>
